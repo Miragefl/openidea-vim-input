@@ -1,0 +1,9 @@
+{
+  "properties": {
+    "enabled":        { "type": "boolean", "title": "Enabled", "default": true },
+    "restoreInInsert":{ "type": "boolean", "title": "Restore input source when entering insert/replace", "default": true },
+    "contextAware":   { "type": "boolean", "title": "Context-aware restore (skip when the character before the caret is ASCII)", "default": false },
+    "englishSource":  { "type": "string",  "title": "English input source id (empty = auto, prefers com.apple.keylayout.ABC)", "default": "" },
+    "statusBar":      { "type": "boolean", "title": "Show status bar item", "default": true }
+  }
+}

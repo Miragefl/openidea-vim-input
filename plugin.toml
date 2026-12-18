@@ -1,0 +1,46 @@
+id = "viscum.vim-input"
+name = "Vim Input"
+version = "0.1.0"
+description = "Switch to English when leaving Vim insert mode and restore the input source when returning."
+authors = ["fenglei <silence_fl@yeah.net>"]
+license = "MIT"
+engines.openidea = "^1.19"
+wasm = "dist/plugin.wasm"
+activation = ["on-event:input-mode-changed"]
+
+[capabilities]
+required = ["events.input", "storage", "process:openidea-vim-input"]
+optional = ["editor.read"]
+
+[capabilities.reasons]
+"process:openidea-vim-input" = "Runs the bundled helper that switches the macOS input source. Without it the plugin can only show status."
+"editor.read" = "Reads the text before the caret to decide whether to restore the input source (context-aware mode only)."
+
+[[contributes.commands]]
+id = "open-permissions"
+title = "Vim Input: Open Permissions"
+category = "Vim Input"
+
+[[contributes.commands]]
+id = "toggle"
+title = "Vim Input: Toggle"
+category = "Vim Input"
+
+[[contributes.commands]]
+id = "switch-english"
+title = "Vim Input: Switch to English Now"
+category = "Vim Input"
+
+[[contributes.commands]]
+id = "restore"
+title = "Vim Input: Restore Input Source Now"
+category = "Vim Input"
+
+[contributes.settings]
+schema = "settings.schema.json"
+
+[[contributes.statusBar]]
+id = "vim-input"
+text = "Vim"
+tooltip = "Vim Input：显示上次 Vim 模式切换时的输入源；手动切换输入法不会更新"
+command = "toggle"
