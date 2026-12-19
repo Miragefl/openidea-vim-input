@@ -20,7 +20,15 @@ An [OpenIDEA](https://github.com/l0ng-ai/openidea) plugin: leave Vim insert mode
   `cargo install --locked --git https://github.com/l0ng-ai/openidea --tag v0.1.61 ide-host --bin openidea-plugin`
 - Xcode Command Line Tools (`swiftc`) to build the helper.
 
-## Install (from source)
+## Install
+
+### From a GitHub release
+
+1. Download `viscum.vim-input-<version>.oiplugin` and `openidea-vim-input-helper-<version>-darwin-arm64.zip` from [Releases](https://github.com/Miragefl/openidea-vim-input/releases); unzip the helper (`unzip` keeps the executable bit).
+2. OpenIDEA → **Settings › Plugins → Install Plugin from Package File…** → pick the `.oiplugin` → accept. The package is unsigned, so the install page says so.
+3. Grant `process:openidea-vim-input` and choose the unzipped `openidea-vim-input` as its executable → **Reload**. No `.ideavimrc` changes are needed.
+
+### From source
 
 ```sh
 git clone https://github.com/Miragefl/openidea-vim-input
@@ -31,7 +39,7 @@ openidea-plugin build     # → dist/plugin.wasm
 openidea-plugin link      # load this folder in the IDE
 ```
 
-Then in OpenIDEA: **Settings › Plugins** → enable *Vim Input* → grant `process:openidea-vim-input` and pick `dist/openidea-vim-input` inside the cloned folder as its executable → **Reload**. No `.ideavimrc` changes are needed.
+Then in OpenIDEA: **Settings › Plugins** → enable *Vim Input* → grant `process:openidea-vim-input` and pick `dist/openidea-vim-input` inside the cloned folder as its executable → **Reload**.
 
 ## Commands (Find Action)
 
@@ -59,7 +67,7 @@ Then in OpenIDEA: **Settings › Plugins** → enable *Vim Input* → grant `pro
 - Remote project windows: nothing is switched (the plugin runs remotely; at most one notification).
 - The plugin instance is recycled after about five minutes idle; the next mode switch rebuilds its state from `storage`, behaviour is unchanged.
 - Verified with WeChat Input (`wetype.pinyin`); Sogou and Baidu IME are untested.
-- No `.oiplugin` release yet: `openidea-plugin pack` does not carry the helper binary, so install from source for now.
+- The helper binary ships as a separate release asset — the package format only carries files the manifest references — and is Apple Silicon only for now.
 
 ## Development
 

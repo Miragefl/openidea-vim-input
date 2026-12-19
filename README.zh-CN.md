@@ -20,7 +20,15 @@
   `cargo install --locked --git https://github.com/l0ng-ai/openidea --tag v0.1.61 ide-host --bin openidea-plugin`
 - Xcode Command Line Tools（`swiftc`），用来编译 helper。
 
-## 安装（从源码）
+## 安装
+
+### 从 GitHub Release 安装
+
+1. 在 [Releases](https://github.com/Miragefl/openidea-vim-input/releases) 下载 `viscum.vim-input-<版本>.oiplugin` 和 `openidea-vim-input-helper-<版本>-darwin-arm64.zip`，解压 helper（`unzip` 会保留可执行位）。
+2. OpenIDEA → **Settings › Plugins → Install Plugin from Package File…** → 选那个 `.oiplugin` → 接受。包未签名，安装页会提示。
+3. 授权 `process:openidea-vim-input`，可执行文件选解压出来的 `openidea-vim-input` → **Reload**。不需要改 `.ideavimrc`。
+
+### 从源码安装
 
 ```sh
 git clone https://github.com/Miragefl/openidea-vim-input
@@ -31,7 +39,7 @@ openidea-plugin build     # → dist/plugin.wasm
 openidea-plugin link      # 把这个目录加载进 IDE
 ```
 
-然后在 OpenIDEA：**Settings › Plugins** → 启用 *Vim Input* → 授权 `process:openidea-vim-input`，可执行文件选克隆目录里的 `dist/openidea-vim-input` → **Reload**。不需要改 `.ideavimrc`。
+然后在 OpenIDEA：**Settings › Plugins** → 启用 *Vim Input* → 授权 `process:openidea-vim-input`，可执行文件选克隆目录里的 `dist/openidea-vim-input` → **Reload**。
 
 ## 命令（Find Action）
 
@@ -59,7 +67,7 @@ openidea-plugin link      # 把这个目录加载进 IDE
 - 远程项目窗口：不切换（插件在远端运行；至多通知一次）。
 - 插件实例空闲约 5 分钟会被回收，下一次模式切换时从 `storage` 重建状态，行为不变。
 - 用微信输入法（`wetype.pinyin`）验证过；搜狗、百度未测。
-- 暂无 `.oiplugin` 发布：`openidea-plugin pack` 不会带上 helper 二进制，目前请从源码安装。
+- helper 二进制作为独立的 Release 资产发布（包格式只带清单引用的文件），目前只有 Apple Silicon 版本。
 
 ## 开发
 
